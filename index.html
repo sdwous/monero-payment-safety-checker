@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'unsafe-inline'">
+<title>Monero Payment-Request Safety Checker (prototype)</title>
+<style>body{font-family:system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;line-height:1.5}textarea,input{width:100%;padding:.6rem;margin:.3rem 0 1rem}button{padding:.7rem 1.4rem;font-size:1rem}pre{white-space:pre-wrap;background:#f4f4f4;padding:1rem}.warn{color:#b00}</style></head>
+<body><h1>Monero Payment-Request Safety Checker</h1>
+<p><strong>Prototype.</strong> 100% client-side: nothing you paste leaves this page (strict CSP, no network calls, no storage). Never paste a seed phrase anywhere — no legitimate tool asks for one.</p>
+<label>Address, <code>monero:</code> URI, or suspicious payment-request text<textarea id="in" rows="5"></textarea></label>
+<label>Expected amount (optional)<input id="amt" inputmode="decimal"></label>
+<label>Known-good address for lookalike comparison (optional)<input id="known"></label>
+<button id="go">Check locally</button>
+<pre id="out" aria-live="polite"></pre>
+<p>MIT-licensed. A clean result means “no problems found in these checks”, never “this payment is safe”.</p>
+<script src="checker.js"></script>
+<script>
+document.getElementById('go').onclick=function(){
+  var r=window.MoneroChecker.checkInput(document.getElementById('in').value,
+    {expectedAmount:document.getElementById('amt').value||undefined,
+     knownAddress:document.getElementById('known').value||undefined});
+  document.getElementById('out').textContent=JSON.stringify(r,null,2);
+};
+</script></body></html>
